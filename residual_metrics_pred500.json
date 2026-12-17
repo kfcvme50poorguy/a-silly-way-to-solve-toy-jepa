@@ -1,0 +1,41 @@
+[
+  {
+    "name": "pred",
+    "use_var": false,
+    "use_verify": false,
+    "epochs": 500,
+    "hidden": 48,
+    "latent": 8,
+    "latent_std_mean": 0.27163082361221313,
+    "latent_std_min": 0.22441206872463226,
+    "effective_rank": 7.36221531623763,
+    "probe_rmse": 0.23351895648977794,
+    "probe_r2": 0.630978495767522,
+    "probe_rmse_quad": 0.060451306991784255,
+    "probe_r2_quad": 0.9752703037382979,
+    "persistence_pos_rmse": 0.030792593955993652,
+    "pred_pos_rmse": 0.23127156692392634,
+    "latent_pred_mse": 0.003934898879379034,
+    "latent_persist_mse": 0.01996748521924019,
+    "history": [
+      {
+        "epoch": 1,
+        "loss_pred": 0.004830314447948088,
+        "loss_probe": 0.14753152057528496,
+        "loss_var": 0.0
+      },
+      {
+        "epoch": 250,
+        "loss_pred": 0.005171392035360138,
+        "loss_probe": 0.14762607341011366,
+        "loss_var": 0.0
+      },
+      {
+        "epoch": 500,
+        "loss_pred": 0.0036378352669999003,
+        "loss_probe": 0.14761473859349886,
+        "loss_var": 0.0
+      }
+    ]
+  }
+]
