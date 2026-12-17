@@ -59,24 +59,6 @@ The same separation is present for the quadratic-feature probe (linear R² for `
 - A full VICReg/BYOL/EMA baseline; the `var` control is a variance anchor only.
 - 3D, rotation, or exact shape reconstruction.
 
-## A speculative extension: fur as a visible test field
-
-This is a **separate phenomenological toy**, not a validated physical result. A perfectly smooth, homogeneous, isotropic sphere with no markers has unobservable rotation: its appearance is invariant under SO(3). A visible external fiber field can break that symmetry. In the 2D model, an opaque sphere presses into a fur coat; a stationary sphere makes a radial dent, while a spinning sphere adds a tangential drag and makes the visible hair field chiral.
-
-![Fur probe toy](fur_results.png)
-
-Chirality of the hair direction field in a ring around the ball (24 random fur patches):
-
-| Condition | mean chirality | std |
-|---|---:|---:|
-| static / no spin | -0.0003 | 0.0092 |
-| CW spin | -0.361 | 0.011 |
-| CCW spin | +0.359 | 0.008 |
-
-This is an **idealized constitutive model**, not a contact-mechanics or hair-elasticity solver. The spin twist is a model input; real fur would need friction, elastic recovery, impact/translation controls, calibration, and a camera that can resolve hair orientation. The ball itself is opaque and texture-free; there is no transparency/refraction simulation. If the fur is not visible or instrumented, it provides no readout. See [`fur_metrics.json`](fur_metrics.json).
-
-A third idea (real-time/high-frame perceptual continuity) is not implemented here.
-
 ## Reproduce
 
 ```bash
@@ -92,9 +74,6 @@ python3 residual_toy.py --epochs 500 --variants pred --out-dir results/residual_
 
 # 5-seed repeat of the 200-epoch comparison (writes seed_sweep_* in the repo root)
 python3 seed_sweep.py --seeds 0 1 2 3 4 --epochs 200
-
-# Fur-probe toy (writes fur_results.png / fur_metrics.json in the repo root)
-python3 fur_rotation_toy.py
 ```
 
 The precomputed assets in the repository root were generated with the same scripts. The scripts use fixed seeds; no external dataset is required.
@@ -102,15 +81,12 @@ The precomputed assets in the repository root were generated with the same scrip
 ## Files
 
 - [`residual_toy.py`](residual_toy.py) — main toy.
-- [`fur_rotation_toy.py`](fur_rotation_toy.py) — speculative fur-probe toy.
 - [`seed_sweep.py`](seed_sweep.py) — five-seed repeat.
 - [`residual_summary.png`](residual_summary.png) — main comparison figure.
 - [`residual_metrics_200.json`](residual_metrics_200.json) — full 200-epoch metrics (seed 0).
 - [`residual_metrics_pred500.json`](residual_metrics_pred500.json) — 500-epoch pred-only diagnostic.
 - [`seed_sweep_metrics.json`](seed_sweep_metrics.json) — all per-seed metrics and aggregates.
 - [`seed_sweep_summary.png`](seed_sweep_summary.png) — five-seed summary figure.
-- [`fur_results.png`](fur_results.png) — fur-probe figure.
-- [`fur_metrics.json`](fur_metrics.json) — fur-probe metrics.
 - [`requirements.txt`](requirements.txt) — NumPy and Matplotlib.
 - [`LICENSE`](LICENSE) — MIT.
 
@@ -120,11 +96,10 @@ The precomputed assets in the repository root were generated with the same scrip
 - The missing **verify-only** ablation: is the forward predictive loss necessary for this effect?
 - Comparisons against VICReg / BYOL / EMA-style anti-collapse baselines.
 - Real RSL data with a fixed camera, clutter, background drift, and multiple objects.
-- A physically faithful version of the fur probe, or a different symmetry-breaking observable for smooth-object rotation.
 
 ## 中文速览
 
-这是一个**玩具级**验证，不是通用 JEPA/GEPA 解法。第一个实验显示：只做正向预测时，目标位置信息还在，但会被 8 维瓶颈藏成非线性形式；加一个反向线性读出后，位置变成线性可读，线性解出的下一位置误差从 0.30 降到 0.014。5 个种子重复后，`verify`/`full` 的线性位置 R² 为 0.9995±0.0001，`pred`/`var` 仅为 0.43±0.15 / 0.32±0.29；差距不是单一 seed 造成的。第二个毛皮实验是独立的、现象学层面的扩展：光滑球自身旋转不可观测，需外部可见纤维场破缺对称性；它验证的是测量逻辑，不是真实毛皮力学。
+这是一个**玩具级**验证，不是通用 JEPA/GEPA 解法。只做正向预测时，目标位置信息还在，但会被 8 维瓶颈藏成非线性形式；加一个反向线性读出后，位置变成线性可读，线性解出的下一位置误差从 0.30 降到 0.014。5 个种子重复后，`verify`/`full` 的线性位置 R² 为 0.9995±0.0001，`pred`/`var` 仅为 0.43±0.15 / 0.32±0.29；差距不是单一 seed 造成的。
 
 ## License
 
