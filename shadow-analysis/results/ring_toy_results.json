@@ -1,0 +1,10 @@
+{
+  "smooth_ring_pred": 0.994,
+  "smooth_ring_var": 0.997,
+  "smooth_ring_verify": 0.998,
+  "smooth_ring_full": 0.999,
+  "iid_ring_pred": 0.936,
+  "iid_ring_var": 0.934,
+  "iid_ring_verify": 0.908,
+  "iid_ring_full": 0.999
+}

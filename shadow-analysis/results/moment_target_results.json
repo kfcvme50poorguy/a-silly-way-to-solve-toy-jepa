@@ -1,0 +1,30 @@
+{
+  "dwell1": {
+    "mean_target": {
+      "single": 0.014,
+      "window": 0.085
+    },
+    "moment_target": {
+      "single": 0.011,
+      "window": 0.072
+    },
+    "verify_moment": {
+      "single": 0.011,
+      "window": 0.068
+    }
+  },
+  "dwell6": {
+    "mean_target": {
+      "single": 0.013,
+      "window": 0.07
+    },
+    "moment_target": {
+      "single": -0.0,
+      "window": -0.0
+    },
+    "verify_moment": {
+      "single": 0.008,
+      "window": 0.054
+    }
+  }
+}

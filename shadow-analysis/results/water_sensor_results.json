@@ -1,0 +1,8 @@
+{
+  "smooth_pred": 0.827,
+  "smooth_verify": 0.783,
+  "smooth_full": 0.961,
+  "jump_pred": 0.117,
+  "jump_verify": -0.011,
+  "jump_full": 0.279
+}

@@ -1,0 +1,18 @@
+{
+  "dwell1": {
+    "single": 0.098,
+    "window": 0.176
+  },
+  "dwell3": {
+    "single": 0.098,
+    "window": 0.161
+  },
+  "dwell6": {
+    "single": 0.134,
+    "window": 0.17
+  },
+  "dwell12": {
+    "single": 0.199,
+    "window": 0.249
+  }
+}

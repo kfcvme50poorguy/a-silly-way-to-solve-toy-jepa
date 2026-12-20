@@ -1,0 +1,53 @@
+{
+  "dwell1": {
+    "pred": {
+      "single": 0.013,
+      "window": 0.065,
+      "oracle": 1.0
+    },
+    "verify": {
+      "single": 0.013,
+      "window": 0.076,
+      "oracle": 1.0
+    },
+    "full": {
+      "single": 0.011,
+      "window": 0.077,
+      "oracle": 1.0
+    }
+  },
+  "dwell6": {
+    "pred": {
+      "single": 0.012,
+      "window": 0.08,
+      "oracle": 1.0
+    },
+    "verify": {
+      "single": 0.01,
+      "window": 0.068,
+      "oracle": 1.0
+    },
+    "full": {
+      "single": 0.012,
+      "window": 0.07,
+      "oracle": 1.0
+    }
+  },
+  "dwell12": {
+    "pred": {
+      "single": 0.008,
+      "window": 0.049,
+      "oracle": 1.0
+    },
+    "verify": {
+      "single": 0.015,
+      "window": 0.081,
+      "oracle": 1.0
+    },
+    "full": {
+      "single": 0.011,
+      "window": 0.056,
+      "oracle": 1.0
+    }
+  }
+}

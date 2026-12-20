@@ -1,0 +1,9 @@
+{
+  "counterex_fwd": 11.69,
+  "counterex_rev_min": 11.34,
+  "counterex_rev_max": 9.32,
+  "counterex_rev_input": 42.82,
+  "counterex_ae": 93.06,
+  "counterex_sup": 100.0,
+  "boundary_fwd": 70.54
+}

@@ -1,0 +1,8 @@
+{
+  "counterex_verify_r2": -0.0218,
+  "counterex_jepa_noaux": 11.86,
+  "counterex_jepa_withaux": 17.61,
+  "coupled_verify_r2": 0.0251,
+  "coupled_jepa_noaux": 34.43,
+  "coupled_jepa_withaux": 37.07
+}

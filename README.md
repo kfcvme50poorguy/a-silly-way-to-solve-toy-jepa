@@ -4,6 +4,12 @@
 
 > **Status:** toy proof-of-concept. This is **not** a solution to JEPA, not a claim about general representation collapse, and not a peer-reviewed result. It is a small, reproducible mechanism demonstration.
 
+## Origin: an observation, not a design
+
+The method was not derived from an objective function. It began with an ordinary observation: against a stable background, the eye notices what moves. A fixed scene supplies a null hypothesis, and the deviation from it — the residual — is where the signal lives. The toy asks a single question: will a bottleneck trained only to predict the next latent still expose that deviation, or quietly bury it where a linear reader cannot reach?
+
+In this 48×48 setting it buries it non-linearly. The position information survives, but is not linearly accessible; an explicit reverse readout restores it. In retrospect the mechanism is nearly trivial — which is what the "Silly" in the title refers to. It was recognised after the fact, by returning to the original observation, rather than designed in advance.
+
 ## TL;DR
 
 In this toy, a shared bottleneck trained with next-latent prediction alone can keep target-position information but **hide it nonlinearly**. Adding an explicit reverse readout (a linear probe from the bottleneck to target position) makes the information linearly accessible and improves linearly decoded next-position prediction. In this setting, variance regularization alone does not do that.
@@ -58,6 +64,10 @@ The same separation is present for the quadratic-feature probe (linear R² for `
 - That the predictive (JEPA) loss is necessary: a verify-only ablation was not run.
 - A full VICReg/BYOL/EMA baseline; the `var` control is a variance anchor only.
 - 3D, rotation, or exact shape reconstruction.
+
+## Companion: a stricter look at the boundary
+
+A companion study in [`shadow-analysis/`](shadow-analysis/) examines this toy under a stricter reading. It shows that the moving target here is a *slow, predictable* variable, and that the reverse readout uses generated position labels — so the effect demonstrated is "making a predictable signal linearly readable," not "recovering an independent fast variable." That study maps out exactly when the trick holds and when it does not: under a constant carrier whose mean carries no signal, a label-free readout of the noise amplitude can recover motion at R² ≈ 0.93, while the forward-only objective is structurally blind to information encoded only in higher-order statistics. The two parts together separate *the mechanism works in this toy* from *where the toy stops being representative*.
 
 ## Reproduce
 
